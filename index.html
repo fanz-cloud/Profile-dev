@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>profile Dev</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Modern Dark Theme Variables */
+        :root {
+            --primary: #3b82f6; /* Modern Blue */
+            --primary-glow: rgba(59, 130, 246, 0.5);
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --bg-card-hover: #334155;
+            --text-light: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --accent: #10b981; /* Emerald Green for tags */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(59, 130, 246, 0.05), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(16, 185, 129, 0.05), transparent 25%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        /* Container Utama */
+        .portfolio-container {
+            width: 100%;
+            max-width: 900px;
+            background-color: var(--bg-card);
+            border-radius: 24px;
+            border: 1px solid var(--border);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Top Header / Profile Section */
+        .profile-header {
+            padding: 50px 40px 40px;
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            border-bottom: 1px solid var(--border);
+            background: linear-gradient(180deg, rgba(30, 41, 59, 0) 0%, var(--bg-card) 100%), 
+                        url('https://images.unsplash.com/photo-1550439062-609e1531270e?q=80&w=1200&auto=format&fit=crop') center/cover;
+            position: relative;
+        }
+        
+        .profile-header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.85); /* Overlay */
+            z-index: 1;
+        }
+
+        .profile-content-wrap {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            gap: 40px;
+            width: 100%;
+            align-items: center;
+        }
+
+        /* Foto Profil */
+        .profile-img-box {
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .profile-img {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--bg-card);
+            box-shadow: 0 0 25px var(--primary-glow);
+            transition: transform 0.3s ease;
+            background-color: #cbd5e1; /* Fallback color */
+        }
+
+        .profile-img:hover {
+            transform: scale(1.05) rotate(3deg);
+        }
+
+        .status-badge {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background-color: var(--accent);
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            border: 4px solid var(--bg-card);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        /* Info Text Header */
+        .profile-info {
+            flex-grow: 1;
+        }
+
+        .profile-name {
+            font-size: 32px;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 5px;
+            letter-spacing: -0.5px;
+        }
+
+        .profile-role {
+            font-size: 18px;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: inline-block;
+            background: rgba(59, 130, 246, 0.1);
+            padding: 5px 15px;
+            border-radius: 20px;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .profile-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .tag {
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .tag span { color: #fff; font-weight: 500; }
+
+        .quote {
+            font-style: italic;
+            color: var(--text-light);
+            font-size: 14px;
+            border-left: 3px solid var(--primary);
+            padding-left: 15px;
+            opacity: 0.9;
+        }
+
+        /* Contact Details Info bar */
+        .contact-bar {
+            display: flex;
+            flex-wrap: wrap;
+            background-color: rgba(0, 0, 0, 0.2);
+            padding: 20px 40px;
+            gap: 25px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-muted);
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+        .contact-item:hover { color: var(--primary); }
+        .contact-item i { color: var(--primary); font-size: 16px; }
+
+        /* Main Content Grid */
+        .content-body {
+            padding: 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #fff;
+        }
+        .section-title i { color: var(--primary); }
+
+        /* Ringkasan */
+        .summary-text {
+            color: var(--text-muted);
+            font-size: 15px;
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        /* Skills Progress Bar */
+        .skill-group {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .skill-item {
+            width: 100%;
+        }
+
+        .skill-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 8px;
+            background-color: #0f172a;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 10px;
+            background: linear-gradient(90deg, var(--primary), #60a5fa);
+            position: relative;
+            transition: width 1.5s ease-in-out;
+        }
+
+        /* Call To Action */
+        .cta-section {
+            grid-column: span 2;
+            background: linear-gradient(135deg, rgba(59,130,246,0.1), rgba(16,185,129,0.05));
+            border: 1px dashed var(--primary);
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .cta-section p {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .btn-whatsapp {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: #25D366;
+            color: white;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 15px;
+            text-decoration: none;
+            transition: all 0.3s;
+            box-shadow: 0 10px 20px rgba(37, 211, 102, 0.2);
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(37, 211, 102, 0.4);
+            background-color: #1ebd57;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .profile-content-wrap { flex-direction: column; text-align: center; }
+            .profile-header { padding: 40px 20px 20px; }
+            .profile-tags { justify-content: center; }
+            .quote { border-left: none; padding-left: 0; text-align: center; }
+            .contact-bar { justify-content: center; padding: 15px 20px; }
+            .content-body { grid-template-columns: 1fr; padding: 25px; gap: 30px;}
+            .cta-section { grid-column: span 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="portfolio-container">
+        
+        <!-- Header & Profile Info -->
+        <header class="profile-header">
+            <div class="profile-content-wrap">
+                <div class="profile-img-box">
+                    <!-- Ganti path gambar aslinya disini -->
+                    <img alt="Faiz R Ramdhn" src="foto-profil.jpg" class="profile-img" onerror="this.src='https://ui-avatars.com/api/?name=Faiz+R&background=3b82f6&color=fff&size=200'">
+                    <div class="status-badge" title="Available for Work"></div>
+                </div>
+
+                <div class="profile-info">
+                    <h1 class="profile-name">Faiz R</h1>
+                    <div class="profile-role"><i class="fas fa-code"></i> Web Developer</div>
+                    
+                    <div class="profile-tags">
+                        <div class="tag"><i class="fas fa-graduation-cap"></i> Tingkat: <span>SMK</span></div>
+                        <div class="tag"><i class="fas fa-book-open"></i> Jurusan: <span>Bisnis Daring (BD)</span></div>
+                    </div>
+
+                    <div class="quote">
+                        "BERANI GAGAL UTK MENCAPAI KESUKSESAN"
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Contact & Location Bar -->
+        <div class="contact-bar">
+            <div class="contact-item"><i class="fas fa-map-marker-alt"></i> Bumiayu, Indonesia</div>
+            <div class="contact-item"><i class="fas fa-envelope"></i> faizrizkyramadhan32@gmail.com</div>
+            <div class="contact-item" title="Portfolio Link"><i class="fas fa-link"></i> https://fanzcloud.github.io/fanzxshop56/</div>
+        </div>
+
+        <!-- Main Content -->
+        <main class="content-body">
+            
+            <!-- Ringkasan / About -->
+            <section>
+                <h2 class="section-title"><i class="fas fa-user-astronaut"></i> Tentang Saya</h2>
+                <p class="summary-text">
+                    <strong>Bisnis Daring (BD)</strong> , Jurusan yg sya pilih saat daftar masuk smk utk mengasah sekaligus memperdalam ilmu Marketing, Promotion, serta Publick Speaking sbg pembekalan didunia kerja. Juga minat mempelajari materi inform agar bisa membuat program & web.
+                </p>
+            </section>
+
+            <!-- Skills -->
+            <section>
+                <h2 class="section-title"><i class="fas fa-bolt"></i> Skills</h2>
+                <div class="skill-group">
+                    
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span>Promotion & Marketing</span>
+                            <span style="color: var(--primary);">70%</span>
+                        </div>
+                        <div class="progress-bar-bg">
+                            <div class="progress-fill" style="width: 70%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span>Service</span>
+                            <span style="color: var(--primary);">60%</span>
+                        </div>
+                        <div class="progress-bar-bg">
+                            <div class="progress-fill" style="width: 60%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span>HTML & CSS</span>
+                            <span style="color: var(--primary);">40%</span>
+                        </div>
+                        <div class="progress-bar-bg">
+                            <div class="progress-fill" style="width: 40%;"></div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Call to Action / Contact -->
+            <section class="cta-section">
+                <p>Punya Proyek menarik & Tertarik Collab?</p>
+                <a href="https://wa.me/6287795237332" target="_blank" class="btn-whatsapp">
+                    <i class="fab fa-whatsapp" style="font-size: 20px;"></i> Hubungi Via WhatsApp
+                </a>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Script tambahan untuk efek animasi pada progress bar saat di-load -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const progressBars = document.querySelectorAll('.progress-fill');
+            progressBars.forEach(bar => {
+                const targetWidth = bar.style.width;
+                bar.style.width = '0%'; // Reset ke 0
+                setTimeout(() => {
+                    bar.style.width = targetWidth; // Animate ke target
+                }, 300);
+            });
+        });
+    </script>
+</body>
+</html>
